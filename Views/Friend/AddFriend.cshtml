@@ -1,0 +1,105 @@
+﻿@* @model IEnumerable<OnlineSMS.Models.User> *@
+@model IEnumerable<dynamic>
+
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Add Friends";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+@section AddFriendCS {
+    <link href="~/css/Friend/AddFriend.css" rel="stylesheet" asp-append-version="true" />
+}
+<div class="table-container">
+    <h2 class="section-title">Add Friend</h2>
+
+    <div class="table-responsive">
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Gender</th>
+                    @* <th>Profile</th> *@
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td data-label="Username">
+                            <div class="user-info">
+                                <span class="user-icon">
+                                    @if (!string.IsNullOrEmpty(u.Image))
+                                    {
+                                        <div class="profile-image">
+                                            <img src="~/images/@u.Image" alt="Profile" />
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="no-image">No image</span>
+                                    }
+                                </span>
+                                
+                                <span class="username-text">@u.Username</span>
+                            </div>
+                        </td>
+                        <td data-label="Email">
+                            <div class="email-cell">
+                                <span class="email-icon">✉️</span>
+                                <span class="email-text">@u.Email</span>
+                            </div>
+                        </td>
+                        <td data-label="Gender">
+                            <div class="email-cell">
+                                @* <span class="email-icon">✉️</span> *@
+                                <span class="email-text">@u.Gender</span>
+                            </div>
+                        </td>
+                        <td data-label="Action">
+                            <div class="action-cell">
+
+                                @if (u.RequestStatus == "None")
+                                {
+                                    <a asp-controller="Friend"
+                                       asp-action="SendRequest"
+                                       asp-route-receiverId="@u.UserId"
+                                       class="btn-friend-request">
+                                        <span class="btn-icon">+</span>
+                                        <span class="btn-text">Send Friend Request</span>
+                                    </a>
+                                }
+                                else if (u.RequestStatus == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                         Pending
+                                    </span>
+                                }
+                                else if (u.RequestStatus == "Accepted")
+                                {
+                                    <span class="badge bg-success">
+                                         Accepted
+                                    </span>
+                                }
+
+                            </div>
+                        </td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Empty state -->
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <div class="empty-icon">👥</div>
+            <h3>No Users Found</h3>
+            <p>There are no other users to add as friends at the moment.</p>
+        </div>
+    }
+</div>

@@ -1,0 +1,118 @@
+﻿@model IEnumerable<OnlineSMS.Models.User>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Index";
+}
+@section AdminTable{
+    <link href="~/css/AdminTable.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/css/AdminNav.css" rel="stylesheet" asp-append-version="true" />
+}
+
+
+<div class="container">
+    <h1>User Management</h1>
+
+    
+    <a class="btn btn-success" asp-area="" asp-controller="Service
+" asp-action="Create">
+        Service
+    </a>
+    <div class="search-wrapper ">
+        <div class="search-box">
+            <input type="text" id="userInput" onkeyup="filterData()" placeholder="Search users by name, email, etc..." class="form-control">
+        </div>
+    </div>
+
+    <!-- Desktop Table View -->
+    <div class="table-container">
+
+       
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.UserId)</th>
+                    <th>@Html.DisplayNameFor(model => model.Username)</th>
+                    <th>@Html.DisplayNameFor(model => model.Password)</th>
+                    <th>@Html.DisplayNameFor(model => model.Email)</th>
+                    <th>@Html.DisplayNameFor(model => model.Mobile)</th>
+                    <th>@Html.DisplayNameFor(model => model.Gender)</th>
+                    <th>@Html.DisplayNameFor(model => model.Image)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.UserId)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Username)</td>
+                        <td class="password-field">@Html.DisplayFor(modelItem => item.Password)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Mobile)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Gender)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Image)</td>
+                        <td>
+                            <div class="action-links">
+                                @* <a asp-action="Edit" asp-route-id="@item.UserId" class="edit-button">Edit</a> *@
+                                <a asp-action="Details" asp-route-id="@item.UserId" class="detail-button">Details</a>
+                                <a asp-action="Delete" asp-route-id="@item.UserId" class="delete-button">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Mobile Card View -->
+    <div class="mobile-view">
+        @foreach (var item in Model)
+        {
+            <div class="mobile-card">
+                <div class="mobile-card-header">
+                    <div class="mobile-user-id">@Html.DisplayFor(modelItem => item.UserId)</div>
+                    <div class="mobile-username">@Html.DisplayFor(modelItem => item.Username)</div>
+                </div>
+
+                <div class="mobile-card-details">
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Password:</span>
+                        <span class="mobile-detail-value password-field">@Html.DisplayFor(modelItem => item.Password)</span>
+                    </div>
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Email:</span>
+                        <span class="mobile-detail-value">@Html.DisplayFor(modelItem => item.Email)</span>
+                    </div>
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Mobile:</span>
+                        <span class="mobile-detail-value">@Html.DisplayFor(modelItem => item.Mobile)</span>
+                    </div>
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Gender:</span>
+                        <span class="mobile-detail-value">@Html.DisplayFor(modelItem => item.Gender)</span>
+                    </div>
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Image:</span>
+                        <span class="mobile-detail-value">@Html.DisplayFor(modelItem => item.Image)</span>
+                    </div>
+                </div>
+
+                <div class="mobile-actions">
+                    @* <a asp-action="Edit" asp-route-id="@item.UserId"  class="edit-button btn btn-primary">Edit</a> *@
+                    <a asp-action="Details" asp-route-id="@item.UserId" class="detail-button btn btn-outline-info">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.UserId" class="delete-button btn btn-outline-danger">Delete</a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Optional Footer -->
+    <div class="table-footer">
+        User Management System | Displaying @Model.Count() records
+    </div>
+</div>
+@section Searchbar{
+    <script src="~/js/AdminTable.js" asp-append-version="true"></script>
+}

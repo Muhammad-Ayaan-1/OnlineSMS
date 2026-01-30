@@ -1,0 +1,43 @@
+﻿@model IEnumerable<OnlineSMS.Models.AddService>
+
+@{
+    ViewData["Title"] = "Services";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+}
+@section ServiceListCS {
+    <link rel="stylesheet" href="~/css/AdminNav.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ServiceList.css" asp-append-version="true" />
+
+}
+<div class="container">
+    <h1 class="page-title">Services</h1>
+
+    <p>
+        <a asp-action="AddService" class="btn-create">Create New</a>
+    </p>
+
+    <div class="cards-wrapper">
+        @foreach (var item in Model)
+        {
+            <div class="service-card">
+                <h3 class="card-title">@item.ServiceName</h3>
+
+                <p class="card-desc">
+                    @item.ServiceDescription
+                </p>
+
+                <p class="card-price">
+                    <strong>Price:</strong> @item.ServicePrice
+                </p>
+
+                <div class="card-actions">
+                    <a asp-action="EditService" asp-route-id="@item.ServiceId" class="btn btn-edit">Edit</a>
+                    @* <a asp-action="Details" asp-route-id="@item.ServiceId" class="btn btn-details">Details</a> *@
+                    <a asp-action="DeleteService" asp-route-id="@item.ServiceId" class="btn btn-delete">Delete</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+    

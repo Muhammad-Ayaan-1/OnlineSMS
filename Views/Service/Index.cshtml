@@ -1,0 +1,69 @@
+﻿@model IEnumerable<OnlineSMS.Models.ViewModels.ServiceViewModel>
+
+@{
+    ViewData["Title"] = "Services";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+
+}
+
+@* @if (TempData["success"] != null)
+{
+    <div class="alert alert-success">@TempData["success"]</div>
+} *@
+
+@if (TempData["pay"] != null)
+{
+    <div class="alert alert-success">@TempData["pay"]</div>
+}
+@section ServiceIndexCS {
+    <link rel="stylesheet" href="~/css/User/ServiceIndex.css" asp-append-version="true" />
+
+}
+
+<!-- YOUR ORIGINAL ASP.NET RAZOR CODE WITH STYLING -->
+<div class="container">
+    <div class="header-area">
+        <h1 class="page-title">Services</h1>
+
+        <!-- Your commented out Create button (keep as is) -->
+        @* <p>
+                <a asp-action="Create" class="btn-create">Create New</a>
+            </p> *@
+    </div>
+
+    <!-- Services Grid - Your ASP.NET foreach loop goes here -->
+    <div class="services-grid">
+        @foreach (var item in Model)
+        {
+            <div class="card">
+                <h4>@item.ServiceName</h4>
+                <span class="price">Price: @item.Price</span>
+
+                @if (item.IsActivated)
+                {
+                    <button class="btn btn-success" disabled>
+                        Activated
+                    </button>
+                    <div class="status-indicator">Active</div>
+                }
+                else
+                {
+                    <a asp-action="Payment"
+                       asp-route-id="@item.ServiceId"
+                       class="btn btn-primary">
+                        Activate Now
+                    </a>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Optional: Empty state message -->
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <h3>No Services Available</h3>
+            <p>There are currently no services to display.</p>
+        </div>
+    }
+</div>

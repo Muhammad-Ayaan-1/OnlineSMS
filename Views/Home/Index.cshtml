@@ -1,0 +1,136 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+
+}
+
+@section Landing{
+    <link href="~/css/User/Landing.css" rel="stylesheet" asp-append-version="true" />
+}
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <h1>Online SMS</h1>
+            <div class="tagline">Fast, Secure aur Real-Time Online Chatting Platform</div>
+            <p>
+                Online SMS is a cutting-edge chat platform designed for simple, secure, and real-time communication. Featuring lightning-fast delivery and a sleek, privacy-first interface, we ensure your chatting experience is always smooth and dependable.
+            </p>
+            <a asp-action="Chat" asp-controller="Home" class="cta-button">Start Chatting Now</a>
+        </div>
+        <div class="hero-visual">
+            <div class="chat-bubble">
+                Hello! How are you doing today?
+            </div>
+            <div class="chat-bubble right">
+                I'm great! Just trying out this new Online SMS platform.
+            </div>
+            <div class="chat-bubble">
+                It's amazing! Fast and secure messaging.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about">
+    <div class="container">
+        <h2 class="section-title">About Online SMS</h2>
+        <div class="about-content">
+            <p>
+                Online SMS has been engineered to provide a seamless instant messaging experience free of any complications. With a core focus on speed, simplicity, and security, the platform ensures effortless communication for all users. From private discussions to casual chats, Online SMS is the ideal choice for any scenario.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features">
+    <div class="container">
+        <h2 class="section-title">Why Choose Online SMS?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Instant Messaging</h3>
+                <p>Messages are sent and received in real-time without any delay.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Secure Communication</h3>
+                <p>Your chats and data remain fully secure, and your privacy is strictly maintained.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <h3>User Friendly Interface</h3>
+                <p>A simple and clean design that is easy and comfortable for every user.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Multi-Device Support</h3>
+                <p>Easy access across different devices with smooth performance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" class="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How Online SMS Works</h2>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <p>Create your account or login if existed</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <p>Connect with your contacts</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <p>Start your Real-Time chat</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section id="benefits" class="benefits">
+    <div class="container">
+        <h2 class="section-title">Benefits of Using Online SMS</h2>
+        <div class="benefits-content">
+            <p>
+                Online SMS delivers fast communication, superior privacy, and a seamless chatting experience. Whether you are a beginner or an experienced user, its simple interface is designed to be perfect for everyone
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section id="cta" class="cta-section">
+    <div class="container">
+        <h2>Ready to Start Chatting?</h2>
+        <p>
+            Join Online SMS now and experience fast and secure chatting.
+        </p>
+        <a  asp-area="" asp-controller="Home" asp-action="Login" class="cta-button">Login Now</a>
+    </div>
+</section>
+
+@section LandingJS{
+    <script src="~/js/User/Landing.js" asp-append-version="true"></script>
+}
+
+<!-- Footer -->

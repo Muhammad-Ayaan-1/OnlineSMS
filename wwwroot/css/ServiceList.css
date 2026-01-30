@@ -1,0 +1,232 @@
+﻿/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/*body {
+    background-color: #1B2228;*/ /* Dark Slate Teal */
+    /*color: #E9F0ED;*/ /* Off-White */
+    /*line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+}*/
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Page title styling */
+.page-title {
+    color: #2C595E; /* Off-White */
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #449C8C; /* Medium Sea Green */
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* Create button styling */
+.btn-create {
+    display: inline-block;
+    background-color: #449C8C; /* Medium Sea Green */
+    color: #E9F0ED; /* Off-White */
+    padding: 12px 28px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+    .btn-create:hover {
+        background-color: #2C595E; /* Dark Cyan */
+        transform: translateY(-2px);
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    }
+
+/* Cards wrapper */
+.cards-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* Service card styling */
+.service-card {
+    background-color: #2C595E; /* Dark Cyan */
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid rgba(169, 206, 204, 0.1); /* Pale Aqua with transparency */
+    overflow: hidden;
+    position: relative;
+}
+
+    .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, #449C8C, #A9CECC); /* Medium Sea Green to Pale Aqua */
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        border-color: rgba(169, 206, 204, 0.3); /* Pale Aqua with more opacity on hover */
+    }
+
+/* Card title */
+.card-title {
+    color: #E9F0ED; /* Off-White */
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(169, 206, 204, 0.3); /* Pale Aqua with transparency */
+}
+
+/* Card description */
+.card-desc {
+    color: #A9CECC; /* Pale Aqua */
+    margin-bottom: 20px;
+    flex-grow: 1;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* Card price */
+.card-price {
+    background-color: rgba(27, 34, 40, 0.5); /* Dark Slate Teal with transparency */
+    color: #E9F0ED; /* Off-White */
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    border-left: 4px solid #449C8C; /* Medium Sea Green */
+}
+
+    .card-price strong {
+        color: #A9CECC; /* Pale Aqua */
+        font-weight: 600;
+    }
+
+/* Card actions */
+.card-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+}
+
+/* Button styles */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    text-align: center;
+    flex: 1;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background-color: #449C8C; /* Medium Sea Green */
+    color: #E9F0ED; /* Off-White */
+}
+
+    .btn-edit:hover {
+        background-color: #3B3B3B; /* Dark Gray */
+        color: #E9F0ED; /* Off-White */
+    }
+
+.btn-delete {
+    background-color: rgba(59, 59, 59, 0.8); /* Dark Gray with transparency */
+    color: #E9F0ED; /* Off-White */
+}
+
+    .btn-delete:hover {
+        background-color: #c44; /* Red for delete hover */
+        color: #E9F0ED; /* Off-White */
+    }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cards-wrapper {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .page-title {
+        font-size: 2.3rem;
+    }
+
+    .btn-create {
+        padding: 10px 22px;
+        font-size: 1rem;
+        display: block;
+        text-align: center;
+        width: 100%;
+        max-width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .card-actions {
+        flex-direction: column;
+    }
+
+    .service-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cards-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    body {
+        padding: 15px;
+    }
+}
+
+/* Empty state styling */
+.cards-wrapper:empty::after {
+    content: "No services available. Click 'Create New' to add your first service.";
+    display: block;
+    text-align: center;
+    padding: 50px 20px;
+    color: #A9CECC; /* Pale Aqua */
+    font-size: 1.2rem;
+    background-color: rgba(44, 89, 94, 0.3); /* Dark Cyan with transparency */
+    border-radius: 12px;
+    border: 2px dashed #449C8C; /* Medium Sea Green */
+    margin-top: 20px;
+}

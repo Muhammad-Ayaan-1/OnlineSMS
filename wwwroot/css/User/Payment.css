@@ -1,0 +1,173 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1B2228; /* Dark Slate Teal */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    color: #E9F0ED; /* Off-White */
+    margin-bottom: 30px;
+    font-weight: 600;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+}
+
+.payment-wrapper {
+    width: 100%;
+    max-width: 500px;
+}
+
+.payment-card {
+    background-color: #E9F0ED; /* Off-White */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .payment-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
+
+.payment-title {
+    background: linear-gradient(to right, #2C595E, #449C8C); /* Dark Cyan to Medium Sea Green */
+    color: #E9F0ED;
+    padding: 22px 30px;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: #A9CECC; /* Pale Aqua */
+    margin: 0;
+}
+
+form {
+    padding: 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.control-label {
+    display: block;
+    color: #2C595E; /* Dark Cyan */
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #A9CECC; /* Pale Aqua */
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #3B3B3B; /* Dark Gray */
+    background-color: white;
+    transition: all 0.3s ease;
+}
+
+    .form-control:focus {
+        outline: none;
+        border-color: #449C8C; /* Medium Sea Green */
+        box-shadow: 0 0 0 3px rgba(68, 156, 140, 0.2); /* Medium Sea Green with opacity */
+    }
+
+    .form-control::placeholder {
+        color: #A9CECC; /* Pale Aqua */
+    }
+
+.text-danger {
+    color: #d9534f;
+    font-size: 0.85rem;
+    margin-top: 6px;
+    display: block;
+}
+
+.btn-pay {
+    background: linear-gradient(to right, #2C595E, #449C8C); /* Dark Cyan to Medium Sea Green */
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+    .btn-pay:hover {
+        background: linear-gradient(to right, #449C8C, #2C595E); /* Reverse gradient on hover */
+        box-shadow: 0 5px 15px rgba(68, 156, 140, 0.3); /* Medium Sea Green shadow */
+    }
+
+    .btn-pay:active {
+        transform: translateY(2px);
+    }
+
+.back-link {
+    padding: 0 30px 25px;
+    text-align: center;
+}
+
+    .back-link a {
+        color: #2C595E; /* Dark Cyan */
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: color 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .back-link a:hover {
+            color: #449C8C; /* Medium Sea Green */
+            text-decoration: underline;
+        }
+
+        .back-link a::before {
+            content: "←";
+            font-size: 1.1rem;
+        }
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .payment-title {
+        padding: 18px 20px;
+        font-size: 1.4rem;
+    }
+
+    form {
+        padding: 25px 20px;
+    }
+
+    .btn-pay {
+        padding: 14px 20px;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+}

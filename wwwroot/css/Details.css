@@ -1,0 +1,219 @@
+﻿:root {
+    --dark-slate-teal: #1B2228;
+    --dark-cyan: #2C595E;
+    --off-white: #E9F0ED;
+    --medium-sea-green: #449C8C;
+    --dark-gray: #3B3B3B;
+    --pale-aqua: #A9CECC;
+}
+
+body {
+    background-color: var(--off-white);
+    color: var(--dark-gray);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 15px;
+}
+
+.header-section {
+    background: linear-gradient(135deg, var(--dark-slate-teal), var(--dark-cyan));
+    color: var(--off-white);
+    padding: 2rem;
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+    .header-section h1 {
+        font-weight: 600;
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .header-section h4 {
+        font-weight: 400;
+        color: var(--pale-aqua);
+        font-size: 1.2rem;
+    }
+
+.content-card {
+    background-color: white;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+hr {
+    background-color: var(--medium-sea-green);
+    height: 3px;
+    opacity: 1;
+    margin: 0.5rem 0 2rem;
+}
+
+.row {
+    padding: 1.5rem;
+}
+
+    .row:nth-child(even) {
+        background-color: rgba(169, 206, 204, 0.05);
+    }
+
+dt {
+    font-weight: 600;
+    color: var(--dark-cyan);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+}
+
+dd {
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    border-left: 3px solid var(--pale-aqua);
+    padding-left: 1rem;
+    font-size: 1.05rem;
+    color: var(--dark-gray);
+}
+
+.action-buttons {
+    padding: 1.5rem;
+    background-color: var(--off-white);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.btn-edit {
+    background-color: var(--medium-sea-green);
+    color: white;
+    padding: 0.7rem 1.8rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+    .btn-edit:hover {
+        background-color: var(--dark-cyan);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(68, 156, 140, 0.3);
+    }
+
+.btn-back {
+    background-color: var(--dark-slate-teal);
+    color: var(--off-white);
+    padding: 0.7rem 1.8rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+    .btn-back:hover {
+        background-color: var(--dark-gray);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(27, 34, 40, 0.3);
+    }
+
+.section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--medium-sea-green), transparent);
+    margin: 2rem 0;
+}
+
+.category-label {
+    display: inline-block;
+    background-color: var(--pale-aqua);
+    color: var(--dark-cyan);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        margin: 1rem auto;
+    }
+
+    .header-section {
+        padding: 1.5rem;
+        border-radius: 8px 8px 0 0;
+    }
+
+        .header-section h1 {
+            font-size: 1.8rem;
+        }
+
+    dt, dd {
+        padding-left: 0;
+        border-left: none;
+    }
+
+    dt {
+        padding-bottom: 0.3rem;
+    }
+
+    dd {
+        padding-top: 0.3rem;
+        padding-bottom: 1.2rem;
+        border-bottom: 1px solid rgba(169, 206, 204, 0.3);
+    }
+
+    .action-buttons {
+        justify-content: center;
+    }
+
+    .btn-edit, .btn-back {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .row {
+        padding: 1rem;
+    }
+
+    .header-section {
+        text-align: center;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+}
+
+/* Icon styles */
+.icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: rgba(68, 156, 140, 0.1);
+    border-radius: 50%;
+    margin-right: 0.5rem;
+}

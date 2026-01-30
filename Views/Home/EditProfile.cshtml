@@ -1,0 +1,263 @@
+﻿@model OnlineSMS.Models.User
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+
+}
+@section EditCS {
+    <link href="~/css/User/Edit.css" rel="stylesheet" asp-append-version="true" />
+}
+<div class="container container-wrapper">
+    <h1><i class="fas fa-user-edit"></i> Edit User Profile</h1>
+
+    <h4>User</h4>
+    <hr />
+
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="form-container">
+                <form asp-action="EditProfile">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="UserId" />
+
+                    <div class="section-divider">
+                        <i class="fas fa-id-card"></i> Basic Information
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Username" class="control-label">
+                                    <i class="fas fa-user"></i> Username
+                                </label>
+                                <input asp-for="Username" class="form-control" />
+                                <span asp-validation-for="Username" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Password" class="control-label">
+                                    <i class="fas fa-lock"></i> Password
+                                </label>
+                                <input asp-for="Password" class="form-control" />
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Email" class="control-label">
+                                    <i class="fas fa-envelope"></i> Email
+                                </label>
+                                <input asp-for="Email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Mobile" class="control-label">
+                                    <i class="fas fa-phone"></i> Mobile
+                                </label>
+                                <input asp-for="Mobile" class="form-control" />
+                                <span asp-validation-for="Mobile" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Gender" class="control-label">
+                                    <i class="fas fa-venus-mars"></i> Gender
+                                </label>
+                                <input asp-for="Gender" class="form-control" />
+                                <span asp-validation-for="Gender" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Dob" class="control-label">
+                                    <i class="fas fa-birthday-cake"></i> Date of Birth
+                                </label>
+                                <input asp-for="Dob" class="form-control" />
+                                <span asp-validation-for="Dob" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Address" class="control-label">
+                            <i class="fas fa-home"></i> Address
+                        </label>
+                        <input asp-for="Address" class="form-control" />
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="MaritalStatus" class="control-label">
+                                    <i class="fas fa-heart"></i> Marital Status
+                                </label>
+                                <input asp-for="MaritalStatus" class="form-control" />
+                                <span asp-validation-for="MaritalStatus" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Image" class="control-label">
+                                    <i class="fas fa-image"></i> Profile Image
+                                </label>
+                                <input asp-for="Image" type="file" class="form-control" />
+                                <span asp-validation-for="Image" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-divider">
+                        <i class="fas fa-heart"></i> Personal Preferences
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Hobbies" class="control-label">
+                                    <i class="fas fa-paint-brush"></i> Hobbies
+                                </label>
+                                <input asp-for="Hobbies" class="form-control" />
+                                <span asp-validation-for="Hobbies" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Sports" class="control-label">
+                                    <i class="fas fa-futbol"></i> Sports
+                                </label>
+                                <input asp-for="Sports" class="form-control" />
+                                <span asp-validation-for="Sports" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Likes" class="control-label">
+                                    <i class="fas fa-thumbs-up"></i> Likes
+                                </label>
+                                <input asp-for="Likes" class="form-control" />
+                                <span asp-validation-for="Likes" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Dislikes" class="control-label">
+                                    <i class="fas fa-thumbs-down"></i> Dislikes
+                                </label>
+                                <input asp-for="Dislikes" class="form-control" />
+                                <span asp-validation-for="Dislikes" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Cuisines" class="control-label">
+                            <i class="fas fa-utensils"></i> Cuisines
+                        </label>
+                        <input asp-for="Cuisines" class="form-control" />
+                        <span asp-validation-for="Cuisines" class="text-danger"></span>
+                    </div>
+
+                    <div class="section-divider">
+                        <i class="fas fa-graduation-cap"></i> Education & Career
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Qualification" class="control-label">
+                                    <i class="fas fa-certificate"></i> Qualification
+                                </label>
+                                <input asp-for="Qualification" class="form-control" />
+                                <span asp-validation-for="Qualification" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="WorkStatus" class="control-label">
+                                    <i class="fas fa-briefcase"></i> Work Status
+                                </label>
+                                <input asp-for="WorkStatus" class="form-control" />
+                                <span asp-validation-for="WorkStatus" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="School" class="control-label">
+                                    <i class="fas fa-school"></i> School
+                                </label>
+                                <input asp-for="School" class="form-control" />
+                                <span asp-validation-for="School" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="College" class="control-label">
+                                    <i class="fas fa-university"></i> College
+                                </label>
+                                <input asp-for="College" class="form-control" />
+                                <span asp-validation-for="College" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Organization" class="control-label">
+                                    <i class="fas fa-building"></i> Organization
+                                </label>
+                                <input asp-for="Organization" class="form-control" />
+                                <span asp-validation-for="Organization" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Designation" class="control-label">
+                                    <i class="fas fa-user-tie"></i> Designation
+                                </label>
+                                <input asp-for="Designation" class="form-control" />
+                                <span asp-validation-for="Designation" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="text-center">
+                <a asp-action="Index" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+@section EditJS {
+    <script src="~/js/User/Edit.js" asp-append-version="true"></script>
+
+}
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

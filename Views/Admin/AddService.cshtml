@@ -1,0 +1,69 @@
+﻿
+@model OnlineSMS.Models.AddService
+
+@{
+    ViewData["Title"] = "Create Service";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+}
+@section AddServiceCS{
+    <link rel="stylesheet" href="~/css/AdminNav.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/AddService.css" asp-append-version="true" />
+
+}
+<h1 class="page-title">Create Service</h1>
+
+<div class="service-wrapper">
+    <div class="service-card">
+        <h4 class="service-title">Add Service</h4>
+        <hr />
+
+        <div class="validation-summary" asp-validation-summary="ModelOnly"></div>
+
+        <form asp-action="AddService">
+            <div class="form-group">
+                <label asp-for="ServiceName" class="control-label"></label>
+                <div style="position: relative;">
+                    <input asp-for="ServiceName" class="form-control" placeholder="Enter service name" />
+                    <i class="field-icon fas fa-concierge-bell"></i>
+                </div>
+                <span asp-validation-for="ServiceName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ServiceDescription" class="control-label"></label>
+                <div style="position: relative;">
+                    <input asp-for="ServiceDescription" class="form-control" placeholder="Enter service description" />
+                    <i class="field-icon fas fa-file-alt"></i>
+                </div>
+                <span asp-validation-for="ServiceDescription" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ServicePrice" class="control-label"></label>
+                <div style="position: relative;">
+                    <input asp-for="ServicePrice" class="form-control" placeholder="0.00" />
+                    <i class="field-icon fas fa-dollar-sign"></i>
+                </div>
+                <span asp-validation-for="ServicePrice" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Add Service" class="btn-create" />
+            </div>
+        </form>
+
+        <div class="back-link">
+            <a asp-action="Index">Back to List</a>
+        </div>
+    </div>
+</div>
+@section AddServiceJS{
+    <script src="~/js/AddService.js"></script>
+
+}
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

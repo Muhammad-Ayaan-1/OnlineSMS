@@ -1,0 +1,70 @@
+﻿@model OnlineSMS.Models.AddService
+
+@{
+    ViewData["Title"] = "Edit Service";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+}
+@section EditServiceCS {
+    <link rel="stylesheet" href="~/css/AdminNav.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/EditService.css" asp-append-version="true" />
+
+}
+
+<h1 class="page-title">Edit Service</h1>
+
+<div class="service-wrapper">
+    <div class="service-card">
+        <h4 class="service-title">
+            <i class="fas fa-pen-to-square"></i> Update Service
+        </h4>
+        <hr />
+
+        <div class="form-container">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <input type="hidden" asp-for="ServiceId" />
+
+                <div class="form-group">
+                    <label asp-for="ServiceName" class="control-label"></label>
+                    <input asp-for="ServiceName" class="form-control" placeholder="Enter service name" />
+                    <span asp-validation-for="ServiceName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ServiceDescription" class="control-label"></label>
+                    <input asp-for="ServiceDescription" class="form-control" placeholder="Enter service description" />
+                    <span asp-validation-for="ServiceDescription" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ServicePrice" class="control-label"></label>
+                    <input asp-for="ServicePrice" class="form-control" placeholder="0.00" />
+                    <span asp-validation-for="ServicePrice" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Save Changes" class="btn btn-save" />
+                </div>
+            </form>
+
+            <div class="back-link">
+                <a asp-action="Index">
+                    <i class="fas fa-arrow-left"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+@section EditServiceJS {
+    <script src="~/js/EditService.js" asp-append-version="true"></script>
+
+
+}

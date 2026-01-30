@@ -1,0 +1,305 @@
+﻿@model OnlineSMS.Models.User
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Details";
+}
+@section AdminDetail{
+    <link href="~/css/AdminTable.css" rel="stylesheet" asp-append-version="true" />
+}
+
+<div class="container">
+    <div class="header-section">
+        <h1><i class="fas fa-user-circle me-2"></i>User Details</h1>
+        <h4>Complete profile information</h4>
+    </div>
+
+    <div class="content-card">
+        <div class="row">
+            <div class="col-12">
+                <h4 class="mb-0">Personal Information</h4>
+                <hr />
+            </div>
+
+            <!-- Personal Info Section -->
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-user"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Username)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Username)
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-envelope"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Email)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Email)
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-phone"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Mobile)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Mobile)
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-venus-mars"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Gender)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Gender)
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-birthday-cake"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Dob)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Dob)
+                    </dd>
+                </dl>
+            </div>
+
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-home"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Address)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Address)
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-heart"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.MaritalStatus)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.MaritalStatus)
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-image"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Image)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Image)
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Preferences Section -->
+        <div class="row">
+            <div class="col-12">
+                <h4 class="mb-0">Preferences & Interests</h4>
+                <hr />
+            </div>
+
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-hiking"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Hobbies)
+                    </dt>
+                    <dd class="col-sm-8">
+                        <div>
+                            <span class="category-label">@Html.DisplayFor(model => model.Hobbies)</span>
+                        </div>
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-thumbs-up"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Likes)
+                    </dt>
+                    <dd class="col-sm-8">
+                        <div>
+                            <span class="category-label">@Html.DisplayFor(model => model.Likes)</span>
+                        </div>
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-thumbs-down"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Dislikes)
+                    </dt>
+                    <dd class="col-sm-8">
+                        <div>
+                            <span class="category-label">@Html.DisplayFor(model => model.Dislikes)</span>
+                        </div>
+                    </dd>
+                </dl>
+            </div>
+
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-utensils"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Cuisines)
+                    </dt>
+                    <dd class="col-sm-8">
+                        <div>
+                            <span class="category-label">@Html.DisplayFor(model => model.Cuisines)</span>
+                        </div>
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-futbol"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Sports)
+                    </dt>
+                    <dd class="col-sm-8">
+                        <div>
+                            <span class="category-label">@Html.DisplayFor(model => model.Sports)</span>
+                        </div>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Education Section -->
+        <div class="row">
+            <div class="col-12">
+                <h4 class="mb-0">Education & Career</h4>
+                <hr />
+            </div>
+
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-graduation-cap"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Qualification)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Qualification)
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-school"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.School)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.School)
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-university"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.College)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.College)
+                    </dd>
+                </dl>
+            </div>
+
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-briefcase"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.WorkStatus)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.WorkStatus)
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-building"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Organization)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Organization)
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-user-tie"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Designation)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Designation)
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Security Section (Password hidden in real app) -->
+        <div class="row">
+            <div class="col-12">
+                <h4 class="mb-0">Security Information</h4>
+                <hr />
+            </div>
+
+            <div class="col-12">
+                <dl class="row">
+                    <dt class="col-sm-2">
+                        <span class="icon-wrapper">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                        @Html.DisplayNameFor(model => model.Password)
+                    </dt>
+                    <dd class="col-sm-10">
+                        <span class="text-muted">
+                            <i class="fas fa-shield-alt me-2"></i>Encrypted and securely stored
+                        </span>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a class="btn-edit" asp-action="Edit" asp-route-id="@Model?.UserId">
+                <i class="fas fa-edit"></i> Edit Profile
+            </a>
+            <a class="btn-back" asp-action="Index">
+                <i class="fas fa-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </div>
+</div>

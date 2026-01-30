@@ -1,0 +1,304 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    /* Light Theme Colors */
+    --background-main: #FFFFFF;
+    --background-alt: #F4F7F6;
+    --text-main: #1B2228;
+    --text-muted: #546E7A;
+    --sea-green: #388073; /* Slightly deeper for contrast on white */
+    --light-accent: #D1E5E2;
+    --border-color: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    background-color: var(--background-main);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+
+/* Hero Section */
+.hero {
+    padding: 160px 0 100px;
+    background: linear-gradient(135deg, #F8FAFB 0%, #E9F0ED 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+.hero-text .tagline {
+    font-size: 1.5rem;
+    color: var(--sea-green);
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 35px;
+    max-width: 500px;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--sea-green);
+    color: #FFFFFF;
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+    border: 2px solid var(--sea-green);
+}
+
+    .cta-button:hover {
+        background-color: transparent;
+        color: var(--sea-green);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(56, 128, 115, 0.2);
+    }
+
+.hero-visual {
+    position: relative;
+    height: 400px;
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.chat-bubble {
+    background-color: var(--light-accent);
+    color: var(--text-main);
+    padding: 15px;
+    border-radius: 20px;
+    max-width: 80%;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+    .chat-bubble.right {
+        background-color: var(--sea-green);
+        color: #FFFFFF;
+        align-self: flex-end;
+    }
+
+    .chat-bubble::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 20px;
+        border-width: 10px 10px 0;
+        border-style: solid;
+        border-color: var(--light-accent) transparent transparent;
+    }
+
+    .chat-bubble.right::after {
+        left: auto;
+        right: 20px;
+        border-color: var(--sea-green) transparent transparent;
+    }
+
+/* Sections Common */
+section {
+    padding: 100px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+    color: var(--text-main);
+    position: relative;
+}
+
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background-color: var(--sea-green);
+        margin: 15px auto;
+        border-radius: 2px;
+    }
+
+/* About Section */
+.about {
+    background-color: var(--background-alt);
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+/* Features Section */
+.features {
+    background-color: var(--background-main);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background-color: #FFFFFF;
+    border-radius: 15px;
+    padding: 35px 25px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        border-color: var(--sea-green);
+    }
+
+.feature-icon {
+    font-size: 3rem;
+    color: var(--sea-green);
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+
+.feature-card p {
+    color: var(--text-muted);
+}
+
+/* How It Works */
+.how-it-works {
+    background-color: var(--background-alt);
+}
+
+.steps-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 250px;
+}
+
+.step-number {
+    width: 70px;
+    height: 70px;
+    background-color: var(--sea-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #FFFFFF;
+}
+
+.step p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* Benefits Section */
+.benefits {
+    background-color: var(--background-main);
+}
+
+.benefits-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    padding: 40px;
+    background-color: var(--background-alt);
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+}
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, #2C595E 0%, var(--sea-green) 100%);
+    text-align: center;
+    padding: 100px 20px;
+    color: #FFFFFF; /* Text white for readability on dark gradient */
+}
+
+    .cta-section h2 {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+    }
+
+    .cta-section p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto 40px;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero-visual {
+        height: 300px;
+        margin-top: 40px;
+    }
+}

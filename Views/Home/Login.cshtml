@@ -1,0 +1,60 @@
+﻿@model OnlineSMS.Models.User
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+@section LoginCS{
+    <link href="~/css/User/Login.css" rel="stylesheet" asp-append-version="true" />
+}
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h1><i class="fas fa-lock logo-icon"></i> Secure Login</h1>
+        </div>
+
+        <div class="login-body">
+            <div class="logo">
+                <img src="~/L2.png" alt="lOGO IMAGE HERE" class="logo-img" />
+            </div>
+            <hr style="border-color: rgba(44, 89, 94, 0.5); margin: 20px 0 30px;" />
+
+            <div class="validation-summary" asp-validation-summary="ModelOnly"></div>
+
+            <form asp-action="Login">
+                <div class="form-group input-icon">
+                    <i class="fas fa-envelope"></i>
+                    <label asp-for="Email" class="control-label">Email Address</label>
+                    <input asp-for="Email" class="form-control" placeholder="Enter your email address" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group input-icon">
+                    <i class="fas fa-key"></i>
+                    <label asp-for="Password" class="control-label">Password</label>
+                    <input asp-for="Password" class="form-control" placeholder="Enter your password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="form-group" style="margin-top: 35px;">
+                    <input type="submit" value="Sign In" class="btn btn-primary" />
+                </div>
+            </form>
+
+            <div class="login-footer">
+                <p>Don't have an account? <a href="#">Request Access</a> • <a href="#">Forgot Password?</a></p>
+                <a asp-action="Index" class="back-link"><i class="fas fa-arrow-left"></i> Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+@section LoginJS{
+    <script src="~/js/User/Login.js" asp-append-version="true"></script>;
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,220 @@
+﻿/* Color Variables */
+:root {
+    --dark-slate-teal: #1B2228;
+    --dark-cyan: #2C595E;
+    --off-white: #E9F0ED;
+    --medium-sea-green: #449C8C;
+    --dark-gray: #3B3B3B;
+    --pale-aqua: #A9CECC;
+}
+
+/* Friends Page Styling */
+.friends-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.friends-title {
+    color: var(--medium-sea-green);
+    font-weight: 600;
+    border-bottom: 2px solid var(--dark-cyan);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+/* Empty State Styling */
+.no-friends-alert {
+    background-color: var(--off-white);
+    color: var(--dark-cyan);
+    border: 1px solid var(--pale-aqua);
+    border-radius: 8px;
+    padding: 30px 20px;
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.no-friends-icon {
+    font-size: 28px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.no-friends-text {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Table Container */
+.friends-table-container {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+/* Table Styling */
+.friends-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+}
+
+/* Table Header */
+.friends-table-header {
+    background: linear-gradient(135deg, var(--dark-cyan) 0%, var(--dark-slate-teal) 100%);
+    color: var(--off-white);
+    border: none;
+}
+
+    .friends-table-header th {
+        border: none;
+        padding: 18px 12px;
+        font-weight: 600;
+        text-align: left;
+    }
+
+        .friends-table-header th:first-child {
+            width: 60px;
+            text-align: center;
+        }
+
+        .friends-table-header th:nth-child(2) {
+            width: 100px;
+            text-align: center;
+        }
+
+        .friends-table-header th:last-child {
+            width: 120px;
+            text-align: center;
+        }
+
+/* Table Body */
+.friends-table-body {
+    background-color: var(--off-white);
+}
+
+.friends-table-row {
+    border-bottom: 1px solid var(--pale-aqua);
+    transition: all 0.3s ease;
+}
+
+    .friends-table-row:hover {
+        background-color: rgba(168, 206, 204, 0.1);
+    }
+
+    .friends-table-row:last-child {
+        border-bottom: none;
+    }
+
+.friends-table-body td {
+    border: none;
+    padding: 18px 12px;
+    vertical-align: middle;
+}
+
+/* Column Specific Styling */
+.col-number {
+    text-align: center;
+    color: var(--dark-gray);
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.col-profile {
+    text-align: center;
+    padding: 12px !important;
+}
+
+.col-name {
+    color: var(--dark-slate-teal);
+    font-weight: 500;
+    font-size: 17px;
+}
+
+.col-actions {
+    text-align: center;
+}
+
+/* Profile Image */
+.profile-image {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 3px solid var(--medium-sea-green);
+    object-fit: cover;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+    .profile-image:hover {
+        transform: scale(1.05);
+    }
+
+/* Chat Button */
+.chat-button {
+    background-color: var(--medium-sea-green);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(68, 156, 140, 0.2);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+    .chat-button:hover {
+        background-color: var(--dark-cyan);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(68, 156, 140, 0.3);
+        color: white;
+        text-decoration: none;
+    }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .friends-table-container {
+        border-radius: 8px;
+        overflow-x: auto;
+    }
+
+    .friends-table {
+        min-width: 600px;
+    }
+
+    .friends-table-header th,
+    .friends-table-body td {
+        padding: 14px 10px;
+    }
+
+    .profile-image {
+        width: 45px;
+        height: 45px;
+    }
+
+    .chat-button {
+        padding: 7px 14px;
+        font-size: 13px;
+    }
+
+    .no-friends-alert {
+        padding: 20px 15px;
+        margin: 0 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .friends-title {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .no-friends-text {
+        font-size: 16px;
+    }
+}
+

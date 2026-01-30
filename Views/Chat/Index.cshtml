@@ -1,0 +1,103 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Chat";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+
+}
+@section ChatCS {
+    <link href="~/css/User/Chat.css" rel="stylesheet" asp-append-version="true" />
+}
+
+<div class="chat-container">
+    <h3>
+        <img src="~/images/@ViewBag.FriendImage" width="50" class="rounded-circle" />
+        @ViewBag.FriendName
+    </h3>
+
+    <div class="status-indicator">
+        <div class="status-dot"></div>
+        <span>Online - Active now</span>
+    </div>
+
+    <div id="chatBox" style="height:400px; overflow-y:scroll; border:1px solid #ccc; padding:10px;">
+        <!-- Sample chat messages for demonstration -->
+        @* <div class="message received">
+            <div class="message-bubble">Hey there! How's it going?</div>
+            <div class="message-time">10:30 AM</div>
+        </div>
+        <div class="message sent">
+            <div class="message-bubble">I'm good! Just working on this new project. How about you?</div>
+            <div class="message-time">10:32 AM</div>
+        </div>
+        <div class="message received">
+            <div class="message-bubble">Same here! Just finished a meeting. Want to grab lunch later?</div>
+            <div class="message-time">10:33 AM</div>
+        </div>
+        <div class="message sent">
+            <div class="message-bubble">Sure, that sounds great! How about 1 PM at our usual spot?</div>
+            <div class="message-time">10:34 AM</div>
+        </div>
+        <div class="message received">
+            <div class="message-bubble">Perfect! See you then. Can't wait to catch up.</div>
+            <div class="message-time">10:35 AM</div>
+        </div> *@
+    </div>
+
+    <input type="hidden" id="friendId" value="@ViewBag.FriendId" />
+
+    <div class="input-container">
+        <div class="input-group mt-3">
+            <input type="text" id="messageText" class="form-control" placeholder="Type message..." />
+            <button class="btn btn-success btn-send" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i> Send
+            </button>
+        </div>
+    </div>
+</div>
+@section ChatJS{
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    let myId = @Context.Session.GetInt32("id");
+
+    function loadMessages() {
+        let fid = $("#friendId").val();
+
+        $.get("/Chat/GetMessages?friendId=" + fid, function (data) {
+            $("#chatBox").html("");
+
+            data.forEach(m => {
+                if (m.senderId == myId) {
+                    $("#chatBox").append(`
+                        <div class="message sent">
+                        <div class="message-bubble">${m.text}</div> </div>`);
+                } else {
+                        $("#chatBox").append(`<div class="message received">
+                    <div class="message-bubble">${m.text}</div>
+                
+            </div>`);
+                }
+            });
+
+            $("#chatBox").scrollTop($("#chatBox")[0].scrollHeight);
+        });
+    }
+
+    function sendMessage() {
+        let msg = $("#messageText").val();
+        let fid = $("#friendId").val();
+
+        $.post("/Chat/SendMessage", { friendId: fid, message: msg }, function () {
+            $("#messageText").val("");
+            loadMessages();
+        });
+    }
+
+    setInterval(loadMessages, 2000); // auto refresh every 2 seconds
+    loadMessages();
+</script>
+
+}

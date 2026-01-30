@@ -1,0 +1,63 @@
+﻿@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "My Friends";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+@section MyFriendsCS {
+    <link href="~/css/Friend/MyFriends.css" rel="stylesheet" asp-append-version="true" />
+}
+
+
+<div class="friends-container">
+    <h2 class="friends-title mb-4">My Friends</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="no-friends-alert">
+            <span class="no-friends-icon">😔</span>
+            <div class="no-friends-text">No friends yet</div>
+        </div>
+    }
+    else
+    {
+        <div class="friends-table-container">
+            <table class="friends-table">
+                <thead class="friends-table-header">
+                    <tr>
+                        <th>#</th>
+                        <th>Profile</th>
+                        <th>Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="friends-table-body">
+                    @{
+                        int count = 1;
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr class="friends-table-row">
+                            <td class="col-number">@count</td>
+                            <td class="col-profile">
+                                <img src="~/images/@item.FriendImage"
+                                     alt="Profile"
+                                     class="profile-image" />
+                            </td>
+                            <td class="col-name">@item.FriendName</td>
+                            <td class="col-actions">
+                                <a asp-controller="Chat"
+                                   asp-action="Index"
+                                   asp-route-friendId="@item.FriendId"
+                                   class="chat-button">
+                                    Chat 💬
+                                </a>
+                            </td>
+                        </tr>
+                        count++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

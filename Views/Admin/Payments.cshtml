@@ -1,0 +1,40 @@
+﻿@model IEnumerable<OnlineSMS.Models.Payment>
+
+@{
+    ViewData["Title"] = "Payment List";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+}
+@section PaymentsCS {
+    <link rel="stylesheet" href="~/css/AdminNav.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Payments.css" asp-append-version="true" />
+
+}
+<h1 class="page-title">PAYMENTS</h1>
+
+@if (TempData["null"] != null)
+{
+    <div class="alert alert-info text-center">
+        @TempData["null"]
+    </div>
+}
+else
+{
+    
+
+<div class="cards-wrapper">
+    @foreach (var item in Model)
+    {
+        <div class="payment-card">
+            <h3 class="card-title">Payment #@item.PaymentId</h3>
+
+            <p class="card-text"><strong>User ID:</strong> <span>@item.UserId</span></p>
+            <p class="card-text"><strong>Service ID:</strong> <span>@item.ServiceId</span></p>
+            <p class="card-text"><strong>Mode:</strong> <span class="payment-mode-badge">@item.PaymentMode</span></p>
+            <p class="card-text"><strong>Date:</strong> <span>@item.PaymentDate</span></p>
+        </div>
+
+    }
+</div>
+}
+
